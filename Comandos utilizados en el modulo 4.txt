@@ -1,0 +1,51 @@
+Comandos utilizados en el modulo 4							
+
+							
+							Comandos utilizados en la practica 1
+
+
+sudo dnf update -y
+sudo dnf install httpd -y
+
+sudo systemctl start httpd
+sudo systemctl enable httpd
+sudo mkdir -p /var/www/html/holamundo
+sudo nano /var/www/html/holamundo/index.html
+
+sudo mkdir -p /var/www/html/informacion
+sudo nano /var/www/html/informacion/index.html
+sudo nano /etc/httpd/conf.d/vhosts.conf
+
+sudo firewall-cmd --permanent --add-service=http
+sudo firewall-cmd --permanent --add-port=8080/tcp
+sudo firewall-cmd --reload
+sudo systemctl restart httpd
+
+ 							Comandos utilizados en la practica 2
+
+
+sudo dnf install postfix cyrus-sasl-plain -y
+sudo systemctl enable --now postfix
+
+sudo nano /etc/postfix/main.cf
+
+relayhost = [smtp.gmail.com]:587
+smtp_sasl_auth_enable = yes
+smtp_sasl_password_maps = lmdb:/etc/postfix/sasl_passwd
+smtp_sasl_security_options = noanonymous
+smtp_use_tls = yes
+inet_protocols = ipv4
+
+sudo nano /etc/postfix/sasl_passwd
+
+[smtp.gmail.com]:587 mi correo:mi contra
+
+sudo postmap lmdb:/etc/postfix/sasl_passwd
+
+sudo chmod 600 /etc/postfix/sasl_passwd /etc/postfix/sasl_passwd.db
+
+sudo systemctl restart postfix
+
+echo -e "Nombre:\nMatrícula" | mail -s "MambruSeFueALaGuerra" os3conadrian@gmail.com
+sudo tail -f /var/log/maillog
+
