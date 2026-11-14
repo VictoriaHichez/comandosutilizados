@@ -1,0 +1,65 @@
+						Laboratorios del Modulo VII 
+
+
+
+
+									Comandos utilizados en la práctica 1
+
+Servidor 1:
+
+sudo dnf install nfs-utils -y
+sudo systemctl enable --now nfs-server
+sudo mkdir /OS3
+sudo touch Adrian {1..100}.txt   ls
+sudo chmod 775 /OS3
+sudo nano /etc/exports 
+	/OS3 *    rw,sync,no_root_squash,no_subtree_check 
+sudo nano exportfs -arv
+Sudo exportfs -v
+
+
+Servidor 2
+
+Sudo dnf instal nfs-utils -y
+sudo mkdir /mnt/tareanfs
+sudo mount y la ip del servidor :/OS3 Y donde lo vamos a montar /mnt/tareanfs
+ls /mnt/tareanfs
+sudo nano /etc/fstab
+	192.168.26.130:/OS3  /mnt/tareanfs defaults 00
+sudo mount -a
+ls 
+/mnt/nfs:/OS3  /mnt/tareanfs defaults 00
+sudo mount -a
+ls /mnt/nfs
+
+
+
+
+									Comandos utilizados en la práctica 2
+
+
+
+
+
+date
+id
+sudo dnf install samba
+sudo systemctl enable smb
+sudo systemctl start smb
+sudo systemctl status smb
+sudo groupadd samba-grupo
+sudo usermod -aG samba-grupo victoria
+sudo mkdir -p /samba/compartida
+sudo chown -R root:samba-grupo /samba/compartida
+sudo chmod 2770 /samba/compartida
+ls -ld /samba/compartida
+ls -Z /samba/compartida
+sudo semanage fcontext -a -t samba_share_t "/samba/compartida(/.*)?"
+sudo restorecon -Rvv /samba/compartida
+cp /etc/samba/smb.conf /etc/samba/smb.conf.bak
+sudo nano /etc/samba/smb.conf
+sudo smbpasswd -a victoria
+sudo firewall-cmd --permanent --add-service=samba
+sudo firewall-cmd --reload
+smbclient -L localhost -U victoria 
+smbstatus
