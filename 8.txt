@@ -1,0 +1,44 @@
+
+
+												PRACTICA 1, COMANDOS
+sudo docker pull portainer/portainer-ce:lts
+sudo docker volume create portainer_data
+sudo docker volume ls
+sudo docker run -d -p 8000:8000 -p 9443:9443 --name portainer --restart=always -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data portainer/portainer-ce:lts
+sudo docker ps
+sudo firewall-cmd --permanent --add-port=9443/tcp
+sudo firewall-cmd --reload
+http://192.168.26.130:8888
+	1. En el menú izquierdo, haz clic en Home selecciona tu entorno local
+	2. Ve a la sección Containers
+	3. Busca el contenedor de Nginx de tu práctica anterior
+	4. A la derecha del contenedor, haz clic en el botón
+	5. Verifica que el estado cambie a Stopped
+
+
+
+
+
+												PRACTICA 2, COMANDOS
+
+sudo docker pull portainer/portainer-ce
+sudo docker volume create portainer_data
+sudo docker volume ls
+sudo coker run -d -p 9443:9443 --name portainer --restart=always --privileged -v /var/run/docker.sock: /var/run/docker.soc -v portainer-data: /data portainer/portainer-ce:latest
+sudo docker ps
+sudo firewall-cmd --permanent --add-port=9443/tcp
+sudo firewall-cmd --reload
+
+Vamos al navegador
+
+ip:9443 *https*
+
+Vamos a detener el contenedor de Nginx desde pontainer.
+Vamos a environment y a add environment 
+Vamos a docker standalone 
+Socket
+Nombre "local"
+Home
+Vamos a detener el servicio 
+Entramos al.panel de container
+seleccionamos el qje edgá corriendo y le damos a stop
